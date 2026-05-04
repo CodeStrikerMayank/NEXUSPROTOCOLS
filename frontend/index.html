@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus OS: Engineering & Analytics Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-midnight">
+    <!-- Boot Animation Overlay -->
+    <div id="boot-overlay" class="overlay">
+        <div class="terminal-container">
+            <div id="boot-log" class="terminal-log"></div>
+        </div>
+    </div>
+
+    <!-- Main OS UI -->
+    <div id="main-ui" class="hidden">
+        <header>
+            <div class="logo">NEXUS OS v1.0</div>
+            <nav>
+                <button onclick="switchModule('data-nexus')">Data Nexus</button>
+                <button onclick="switchModule('acoustic-processor')">Acoustic Processor</button>
+                <button onclick="switchModule('trajectory-simulator')">Trajectory Simulator</button>
+                <button onclick="switchModule('topology-dashboard')">Topology Dashboard</button>
+            </nav>
+            <div class="theme-toggle">
+                <button onclick="toggleTheme()">Toggle Theme</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Universal Data Nexus -->
+            <section id="data-nexus" class="module hidden">
+                <h2>Universal Data Nexus</h2>
+                <input type="file" id="data-file" accept=".csv,.json">
+                <button onclick="analyzeData()">Analyze</button>
+                <div id="data-output" class="output-panel"></div>
+            </section>
+
+            <!-- VoicePrint Acoustic Processor -->
+            <section id="acoustic-processor" class="module hidden">
+                <h2>VoicePrint Acoustic Processor</h2>
+                <input type="file" id="audio-file" accept="audio/*">
+                <button onclick="processAudio()">Process Audio</button>
+                <div id="acoustic-output" class="output-panel"></div>
+            </section>
+
+            <!-- Tactical Trajectory Simulator -->
+            <section id="trajectory-simulator" class="module hidden">
+                <h2>Tactical Trajectory Simulator</h2>
+                <div class="input-group">
+                    <label>Velocity (m/s): <input type="number" id="velocity" value="100"></label>
+                    <label>Angle (deg): <input type="number" id="angle" value="45"></label>
+                    <label>Mass (kg): <input type="number" id="mass" value="10"></label>
+                    <label>Drag Coeff: <input type="number" id="drag" value="0.1" step="0.01"></label>
+                </div>
+                <button onclick="simulateTrajectory()">Simulate</button>
+                <canvas id="trajectory-canvas"></canvas>
+            </section>
+
+            <!-- Live Topology Dashboard -->
+            <section id="topology-dashboard" class="module">
+                <h2>Live Topology Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>CPU Usage</h3>
+                        <div id="cpu-usage">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Memory Usage</h3>
+                        <div id="mem-usage">0%</div>
+                        <div id="total-gb" class="small-text">Total: 8GB System Target</div>
+                    </div>
+                </div>
+                <div id="topology-history" class="output-panel"></div>
+            </section>
+        </main>
+
+        <footer>
+            <div id="status-bar">System Status: OK | RAM: 8GB Optimized</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

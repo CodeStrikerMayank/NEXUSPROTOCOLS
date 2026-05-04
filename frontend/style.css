@@ -1,0 +1,158 @@
+:root {
+    --bg-color: #000814;
+    --text-color: #00d4ff;
+    --accent-color: #00d4ff;
+    --panel-bg: rgba(0, 20, 40, 0.8);
+    --font-family: 'Courier New', Courier, monospace;
+    --border-radius: 0px;
+    --shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.theme-clean {
+    --bg-color: #1e1e1e;
+    --text-color: #ffffff;
+    --accent-color: #4a5568;
+    --panel-bg: #2d3748;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* CRT Scanline Effect for Midnight Theme */
+.theme-midnight::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.terminal-container {
+    width: 80%;
+    height: 60%;
+    background: #000;
+    border: 1px solid var(--accent-color);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.terminal-log {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--accent-color);
+}
+
+nav button, .theme-toggle button {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--text-color);
+    padding: 5px 15px;
+    cursor: pointer;
+    margin: 0 5px;
+    border-radius: var(--border-radius);
+}
+
+nav button:hover {
+    background: var(--accent-color);
+    color: var(--bg-color);
+}
+
+main {
+    padding: 20px;
+    height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+.module {
+    background: var(--panel-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--accent-color);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.output-panel {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border: 1px dashed var(--accent-color);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid var(--accent-color);
+}
+
+#cpu-usage, #mem-usage {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: var(--panel-bg);
+    border-top: 1px solid var(--accent-color);
+    padding: 5px 20px;
+    font-size: 0.8rem;
+}
+
+canvas {
+    width: 100%;
+    height: 300px;
+    background: #000;
+    margin-top: 10px;
+}
